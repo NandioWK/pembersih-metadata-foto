@@ -1035,6 +1035,46 @@ body {
   transform: translate(-50%, 0) scale(1);
 }
 
+/* Compact Collapsible FAQ */
+.faq-section {
+  margin-top: 40px;
+}
+
+.faq-heading {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faq-item {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 15px;
+  box-shadow: var(--shadow-xs);
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.faq-item p {
+  margin: 8px 0 0;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
 /* Footer */
 .site-footer {
   margin-top: 48px;

@@ -176,6 +176,30 @@ export function mountApp(root: HTMLElement): void {
 
         <section id="batch-container" aria-live="polite"></section>
         <section id="cards-container" class="cards-list" aria-label="Daftar Hasil Inspeksi Foto"></section>
+
+        <section class="faq-section" aria-label="Pertanyaan Umum">
+          <h2 class="faq-heading">Pertanyaan Umum</h2>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Apakah foto yang saya pilih dikirim ke server?</summary>
+              <p>
+                Tidak. Seluruh pembacaan byte EXIF, deteksi koordinat GPS, pembersihan metadata, dan pengemasan ZIP berjalan 100% lokal di browser perangkat Anda menggunakan Web Worker dan dilindungi kebijakan <code>connect-src 'none'</code>.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Apakah kualitas foto JPEG berkurang setelah metadata dihapus?</summary>
+              <p>
+                Tidak sama sekali. Pembersihan JPEG dilakukan dengan memotong segmen byte metadata secara langsung tanpa re-encode Canvas sehingga stream piksel <code>SOS</code> hingga <code>EOI</code> tetap 100% bit-identik dengan foto asli.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Metadata apa saja yang diperiksa dan dihapus?</summary>
+              <p>
+                Koordinat lokasi GPS, merek &amp; model HP/kamera, lensa, nomor seri, waktu pemotretan, Adobe XMP, IPTC/Photoshop, komentar JPEG, serta chunk metadata PNG (<code>eXIf</code>, <code>tEXt</code>, <code>zTXt</code>, <code>iTXt</code>, <code>tIME</code>) dan WebP (<code>EXIF</code>, <code>XMP</code>).
+              </p>
+            </details>
+          </div>
+        </section>
       </main>
 
       <footer class="site-footer">
