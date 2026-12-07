@@ -182,6 +182,7 @@ export function mountApp(root: HTMLElement): void {
         <span>Pemroses Biner Murni (ArrayBuffer &amp; DataView · Tanpa Server · Tanpa Pelacak)</span>
         <span>Stream Piksel JPEG SOS (0xFFDA) hingga EOI (0xFFD9) Dipertahankan 100% Bit-Identik</span>
       </footer>
+      <div id="toast-pill" class="toast-pill" role="status" aria-live="polite"></div>
     </div>
   `;
 
@@ -191,6 +192,20 @@ export function mountApp(root: HTMLElement): void {
   const btnLoadCorrupt = root.querySelector<HTMLButtonElement>('#btn-load-corrupt')!;
   const batchContainer = root.querySelector<HTMLElement>('#batch-container')!;
   const cardsContainer = root.querySelector<HTMLElement>('#cards-container')!;
+  const toastEl = root.querySelector<HTMLElement>('#toast-pill')!;
+  let toastTimer: number | null = null;
+
+  function showToast(message: string): void {
+    toastEl.textContent = message;
+    toastEl.classList.add('is-visible');
+    if (toastTimer !== null) {
+      window.clearTimeout(toastTimer);
+    }
+    toastTimer = window.setTimeout(() => {
+      toastEl.classList.remove('is-visible');
+      toastTimer = null;
+    }, 2600);
+  }
 
   workerClient.onQueueStatusChange((snapshot) => {
     queueSnapshot = snapshot;
@@ -296,6 +311,11 @@ export function mountApp(root: HTMLElement): void {
       previewCopy.set(cleanedBytes);
       item.previewUrl = URL.createObjectURL(
         new Blob([previewCopy], { type: output.mimeType })
+      );
+      showToast(
+        output.afterInspection.totalFields === 0
+          ? `${item.originalFile.name} bersih (0 metadata tersisa)`
+          : `${item.originalFile.name} dibersihkan (orientasi dipertahankan)`
       );
     } catch (err: unknown) {
       item.status = 'error';
@@ -883,6 +903,18 @@ export function mountApp(root: HTMLElement): void {
     }
   });
 
+  // Allow dropping files anywhere on the page even after scrolling down
+  window.addEventListener('dragover', (event) => {
+    event.preventDefault();
+  });
+  window.addEventListener('drop', (event) => {
+    if (dropzone.contains(event.target as Node)) return;
+    event.preventDefault();
+    if (event.dataTransfer?.files && event.dataTransfer.files.length > 0) {
+      void addFiles(event.dataTransfer.files);
+    }
+  });
+
   // Demo buttons
   btnLoadSamples.addEventListener('click', () => {
     void addFiles(createDemoSampleFiles());
@@ -903,6 +935,9 @@ export function mountApp(root: HTMLElement): void {
       void (async () => {
         const ready = await collectDownloadableCleanItems();
         downloadAllAsZip(ready);
+        if (ready.length > 0) {
+          showToast(`Arsip ZIP (${ready.length} foto bersih) mulai diunduh`);
+        }
       })();
     } else if (action === 'clear-all') {
       clearAllItems();
@@ -951,6 +986,7 @@ export function mountApp(root: HTMLElement): void {
         void navigator.clipboard.writeText(coords.decimalText).then(() => {
           item.copiedGpsNotice = true;
           updateSingleCardDom(item);
+          showToast('Koordinat GPS disalin sebagai teks');
           window.setTimeout(() => {
             item.copiedGpsNotice = false;
             updateSingleCardDom(item);
