@@ -1,0 +1,23 @@
+{
+  "name": "pembersih-metadata-foto",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pembersih Metadata Foto Client-Side (Byte-Level EXIF Inspector & Lossless Cleaner)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc -p tsconfig.core.json --noEmit && tsc -p tsconfig.worker.json --noEmit && tsc -p tsconfig.json --noEmit",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  }
+}
